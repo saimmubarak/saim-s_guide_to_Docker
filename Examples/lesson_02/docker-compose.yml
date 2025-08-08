@@ -1,0 +1,29 @@
+
+services:
+  # First service: send_greetings
+  send_greetings:
+    # Build the Docker image from the Dockerfile located in the 'service_1' directory
+    # So that you don't have to individually build images
+    build: ./service_1
+
+    # Map port 5001 on the host machine to port 5001 inside the container
+    # This makes the service accessible on localhost:5001 from the host
+    ports:
+      - "5001:5001"
+
+  # Second service: ask_for_name
+  ask_for_name:
+    # Build the Docker image from the Dockerfile in the 'service2' directory
+    build: ./service2
+
+    # Ensure this service waits for 'send_greetings' to be up before starting
+    # Note: this only waits until the container is running, not for the app to be "ready"
+    depends_on:
+      - send_greetings
+
+    # Allocate a pseudo-TTY for this container (allows interactive terminal use)
+    tty: true
+
+    # Keep STDIN open to allow user input inside the container (e.g., for CLI apps)
+    stdin_open: true
+
